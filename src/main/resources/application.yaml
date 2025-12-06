@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+app:
+  name: "Code Snippet Notification Demo"
+  environment: "dev"
+
+notification:
+  email:
+    enabled: true
+    from-address: "no-reply@codesnippet.dev"
+    support-address: "support@codesnippet.dev"
+    daily-limit: 200
+    default-recipients:
+      - "admin@codesnippet.dev"
+      - "support@codesnippet.dev"
+
+  sms:
+    enabled: false
+    sender-id: "CODESNIP"
+    daily-limit: 100
+
+  retry:
+    max-attempts: 3
+    backoff-millis: 500
+
+  templates:
+    welcome: "Welcome, {{name}}!"
+    otp: "Your OTP is {{code}}"
+    newsletter: "Hey {{name}}, here is our latest content."
+
+  timeout-seconds: 1
+  connection-pool-size: 10
+
+feature:
+  experimental-mode: true
